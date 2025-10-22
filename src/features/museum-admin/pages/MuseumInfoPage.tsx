@@ -113,11 +113,11 @@ const MuseumInfoPage = () => {
                   </div>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  {/* Recently Created Artifacts */}
+                  {/* Recently Artifacts */}
                   <div>
                     <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
                       <Package className="w-4 h-4 text-primary" />
-                      Recently Created Artifacts
+                      Recently Artifacts
                     </h3>
                     {recentArtifacts.length > 0 ? (
                       <div className="space-y-2">

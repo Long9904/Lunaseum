@@ -35,7 +35,7 @@ export const getRecentActivities = (museumId: string) => {
   const artifacts = artifactsSample
     .filter(a => a.museumId === museumId)
     .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
-    .slice(0, 5);
+    .slice(0, 3);
   
   const activeExhibitions = exhibitionsSample
     .filter(e => e.museumId === museumId && e.status === 'active')
