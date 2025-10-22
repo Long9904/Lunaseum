@@ -1,20 +1,28 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { getMuseumDetails } from '@/services/apiService';
-import { Museum } from '@/types';
-import { Building2, MapPin, Package, Users } from 'lucide-react';
+import { Badge } from '@/components/ui/badge';
+import { getMuseumDetails, getRecentActivities } from '@/services/apiService';
+import { Museum, Artifact, Exhibition } from '@/types';
+import { Building2, MapPin, Package, Calendar, Sparkles } from 'lucide-react';
 import MuseumLayout from '../components/MuseumLayout';
 
 const MuseumInfoPage = () => {
   const { museumId } = useParams<{ museumId: string }>();
   const [museum, setMuseum] = useState<Museum | null>(null);
+  const [recentArtifacts, setRecentArtifacts] = useState<Artifact[]>([]);
+  const [activeExhibitions, setActiveExhibitions] = useState<Exhibition[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     if (museumId) {
-      getMuseumDetails(museumId).then(res => {
-        setMuseum(res.data || null);
+      Promise.all([
+        getMuseumDetails(museumId),
+        getRecentActivities(museumId)
+      ]).then(([museumRes, activitiesRes]) => {
+        setMuseum(museumRes.data || null);
+        setRecentArtifacts(activitiesRes.data?.recentArtifacts || []);
+        setActiveExhibitions(activitiesRes.data?.activeExhibitions || []);
         setLoading(false);
       });
     }
@@ -95,6 +103,93 @@ const MuseumInfoPage = () => {
                   </CardHeader>
                 </Card>
               </div>
+
+              {/* Recent Activities Section */}
+              <Card className="border-border/50 transition-smooth hover:glow-gold-sm">
+                <CardHeader>
+                  <div className="flex items-center gap-2">
+                    <Sparkles className="w-5 h-5 text-primary" />
+                    <CardTitle>Recent Activities</CardTitle>
+                  </div>
+                </CardHeader>
+                <CardContent className="space-y-6">
+                  {/* Recently Created Artifacts */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                      <Package className="w-4 h-4 text-primary" />
+                      Recently Created Artifacts
+                    </h3>
+                    {recentArtifacts.length > 0 ? (
+                      <div className="space-y-2">
+                        {recentArtifacts.map((artifact) => (
+                          <div
+                            key={artifact.id}
+                            className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-smooth"
+                          >
+                            <div className="flex items-center gap-3">
+                              {artifact.imageUrl && (
+                                <img
+                                  src={artifact.imageUrl}
+                                  alt={artifact.name}
+                                  className="w-12 h-12 rounded object-cover"
+                                />
+                              )}
+                              <div>
+                                <p className="font-medium">{artifact.name}</p>
+                                <p className="text-sm text-muted-foreground">
+                                  {new Date(artifact.createdAt).toLocaleDateString('en-US', {
+                                    month: 'short',
+                                    day: 'numeric',
+                                    year: 'numeric'
+                                  })}
+                                </p>
+                              </div>
+                            </div>
+                            <Badge variant="secondary">{artifact.status}</Badge>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">No recent artifacts</p>
+                    )}
+                  </div>
+
+                  {/* Active Exhibitions */}
+                  <div>
+                    <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
+                      <Calendar className="w-4 h-4 text-accent" />
+                      Current Exhibitions
+                    </h3>
+                    {activeExhibitions.length > 0 ? (
+                      <div className="space-y-2">
+                        {activeExhibitions.map((exhibition) => (
+                          <div
+                            key={exhibition.id}
+                            className="flex items-center justify-between p-3 rounded-lg bg-secondary/30 hover:bg-secondary/50 transition-smooth"
+                          >
+                            <div>
+                              <p className="font-medium">{exhibition.name}</p>
+                              <p className="text-sm text-muted-foreground">
+                                {new Date(exhibition.startDate).toLocaleDateString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric'
+                                })} - {new Date(exhibition.endDate).toLocaleDateString('en-US', {
+                                  month: 'short',
+                                  day: 'numeric',
+                                  year: 'numeric'
+                                })}
+                              </p>
+                            </div>
+                            <Badge className="bg-primary/20 text-primary">Active</Badge>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-muted-foreground">No active exhibitions</p>
+                    )}
+                  </div>
+                </CardContent>
+              </Card>
             </>
           ) : (
             <p className="text-muted-foreground">Museum not found</p>

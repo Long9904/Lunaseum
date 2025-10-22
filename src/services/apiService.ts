@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { museumsSample, artifactsSample, usersSample } from './sampleData';
+import { museumsSample, artifactsSample, usersSample, exhibitionsSample } from './sampleData';
 import { Museum, Artifact, User, Statistics } from '@/types';
 
 const api = axios.create({
@@ -30,6 +30,19 @@ export const deleteMuseum = (id: string) => mockApiCall<{ success: boolean }>({ 
 // Museum Admin APIs
 export const getMuseumDetails = (id: string) =>
   mockApiCall<Museum | undefined>(museumsSample.find(m => m.id === id));
+
+export const getRecentActivities = (museumId: string) => {
+  const artifacts = artifactsSample
+    .filter(a => a.museumId === museumId)
+    .sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime())
+    .slice(0, 5);
+  
+  const activeExhibitions = exhibitionsSample
+    .filter(e => e.museumId === museumId && e.status === 'active')
+    .slice(0, 5);
+  
+  return mockApiCall({ recentArtifacts: artifacts, activeExhibitions });
+};
 
 export const getArtifactsByMuseum = (museumId: string) =>
   mockApiCall<Artifact[]>(artifactsSample.filter(a => a.museumId === museumId));

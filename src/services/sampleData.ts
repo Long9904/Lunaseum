@@ -1,4 +1,4 @@
-import { Museum, Artifact, User, Area, DisplayPosition } from '@/types';
+import { Museum, Artifact, User, Area, DisplayPosition, Exhibition } from '@/types';
 
 export const usersSample: User[] = [
   {
@@ -254,6 +254,53 @@ const areasSample: Area[] = [
     name: 'Nguyen Dynasty Hall',
     description: 'Imperial artifacts from Vietnam\'s last dynasty',
     displayPositions: displayPositionsSample.filter(dp => dp.areaId === 'area2'),
+  },
+];
+
+export const exhibitionsSample: Exhibition[] = [
+  {
+    id: 'e1',
+    museumId: 'm1',
+    name: 'Ancient Bronze Treasures',
+    description: 'A comprehensive exhibition of bronze age artifacts from the Dong Son culture',
+    startDate: '2025-09-01T00:00:00Z',
+    endDate: '2025-12-31T00:00:00Z',
+    status: 'active',
+    artifactIds: ['a1', 'a6', 'a9'],
+    createdAt: '2025-08-15T00:00:00Z',
+  },
+  {
+    id: 'e2',
+    museumId: 'm1',
+    name: 'Imperial Legacy',
+    description: 'Discover the grandeur of the Nguyen Dynasty through royal artifacts',
+    startDate: '2025-10-01T00:00:00Z',
+    endDate: '2026-01-31T00:00:00Z',
+    status: 'active',
+    artifactIds: ['a2', 'a4'],
+    createdAt: '2025-09-20T00:00:00Z',
+  },
+  {
+    id: 'e3',
+    museumId: 'm2',
+    name: 'Buddhist Heritage',
+    description: 'Sacred art and manuscripts from ancient Buddhist traditions',
+    startDate: '2025-08-15T00:00:00Z',
+    endDate: '2026-02-15T00:00:00Z',
+    status: 'active',
+    artifactIds: ['a5', 'a7'],
+    createdAt: '2025-08-01T00:00:00Z',
+  },
+  {
+    id: 'e4',
+    museumId: 'm1',
+    name: 'Ceramic Art Through Ages',
+    description: 'Evolution of ceramic techniques in Vietnamese history',
+    startDate: '2026-01-01T00:00:00Z',
+    endDate: '2026-04-30T00:00:00Z',
+    status: 'upcoming',
+    artifactIds: ['a3'],
+    createdAt: '2025-10-10T00:00:00Z',
   },
 ];
 
