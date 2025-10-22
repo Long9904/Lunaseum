@@ -5,6 +5,7 @@ import { Statistics } from '@/types';
 import { Building2, Package, Users, TrendingUp } from 'lucide-react';
 import AdminLayout from '../components/AdminLayout';
 import { cn } from '@/lib/utils';
+import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer } from 'recharts';
 
 const DashboardPage = () => {
   const [stats, setStats] = useState<Statistics | null>(null);
@@ -86,6 +87,43 @@ const DashboardPage = () => {
           </div>
 
           {/* Museum Overview Chart */}
+          <Card className="transition-smooth hover:glow-gold-sm border-border/50">
+            <CardHeader>
+              <CardTitle>Visitor Analytics</CardTitle>
+              <CardDescription>Daily visitor trends over the past 15 days</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={stats?.visitorAnalytics || []}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="hsl(var(--border))" />
+                  <XAxis 
+                    dataKey="date" 
+                    stroke="hsl(var(--muted-foreground))"
+                    tickFormatter={(value) => new Date(value).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+                  />
+                  <YAxis stroke="hsl(var(--muted-foreground))" />
+                  <Tooltip 
+                    contentStyle={{ 
+                      backgroundColor: 'hsl(var(--card))', 
+                      border: '1px solid hsl(var(--border))',
+                      borderRadius: '0.5rem'
+                    }}
+                    labelFormatter={(value) => new Date(value).toLocaleDateString()}
+                  />
+                  <Line 
+                    type="monotone" 
+                    dataKey="visitors" 
+                    stroke="hsl(var(--primary))" 
+                    strokeWidth={2}
+                    dot={{ fill: 'hsl(var(--primary))', r: 4 }}
+                    activeDot={{ r: 6 }}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+
+          {/* Museum Overview */}
           <Card className="transition-smooth hover:glow-gold-sm border-border/50">
             <CardHeader>
               <CardTitle>Museum Overview</CardTitle>

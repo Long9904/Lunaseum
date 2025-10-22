@@ -61,6 +61,23 @@ export const getStatistics = () =>
       .sort((a, b) => b.viewCount - a.viewCount)
       .slice(0, 10)
       .map(a => ({ artifactId: a.id, name: a.name, views: a.viewCount })),
+    visitorAnalytics: [
+      { date: '2025-10-01', visitors: 145 },
+      { date: '2025-10-02', visitors: 198 },
+      { date: '2025-10-03', visitors: 167 },
+      { date: '2025-10-04', visitors: 221 },
+      { date: '2025-10-05', visitors: 189 },
+      { date: '2025-10-06', visitors: 256 },
+      { date: '2025-10-07', visitors: 234 },
+      { date: '2025-10-08', visitors: 178 },
+      { date: '2025-10-09', visitors: 195 },
+      { date: '2025-10-10', visitors: 213 },
+      { date: '2025-10-11', visitors: 247 },
+      { date: '2025-10-12', visitors: 289 },
+      { date: '2025-10-13', visitors: 302 },
+      { date: '2025-10-14', visitors: 265 },
+      { date: '2025-10-15', visitors: 198 },
+    ],
   });
 
 // Visitor APIs

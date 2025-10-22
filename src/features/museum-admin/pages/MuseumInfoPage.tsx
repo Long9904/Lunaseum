@@ -85,11 +85,11 @@ const MuseumInfoPage = () => {
                   <CardHeader>
                     <div className="flex items-center gap-3">
                       <div className="p-2 rounded-lg bg-primary/10">
-                        <Users className="w-6 h-6 text-primary" />
+                        <Package className="w-6 h-6 text-primary" />
                       </div>
                       <div>
-                        <CardTitle>{museum.status}</CardTitle>
-                        <p className="text-sm text-muted-foreground">Status</p>
+                        <CardTitle>{museum.exhibitionCount}</CardTitle>
+                        <p className="text-sm text-muted-foreground">Exhibitions</p>
                       </div>
                     </div>
                   </CardHeader>

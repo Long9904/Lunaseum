@@ -70,9 +70,9 @@ const Chatbot = () => {
   };
 
   return (
-    <div className="h-full flex flex-col bg-background">
-      {/* Messages Area */}
-      <div className="flex-1 overflow-y-auto">
+    <div className="h-[calc(100vh-8rem)] flex flex-col bg-background">
+      {/* Messages Area with proper scrolling */}
+      <div className="flex-1 overflow-y-auto" style={{ scrollBehavior: 'smooth' }}>
         <div className="max-w-3xl mx-auto px-4 py-6 space-y-6">
           {/* Suggestions - Show only if first message */}
           {messages.length === 1 && (
@@ -148,7 +148,7 @@ const Chatbot = () => {
       </div>
 
       {/* Input Area - Fixed at bottom */}
-      <div className="border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60">
+      <div className="border-t border-border bg-card/95 backdrop-blur supports-[backdrop-filter]:bg-card/60 shrink-0">
         <div className="max-w-3xl mx-auto px-4 py-4">
           <form
             onSubmit={(e) => {

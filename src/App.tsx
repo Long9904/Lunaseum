@@ -12,6 +12,9 @@ import MuseumInfoPage from "./features/museum-admin/pages/MuseumInfoPage";
 import ArtifactsPage from "./features/museum-admin/pages/ArtifactsPage";
 import AreasPage from "./features/museum-admin/pages/AreasPage";
 import StatisticsPage from "./features/museum-admin/pages/StatisticsPage";
+import ExhibitionsPage from "./features/museum-admin/pages/ExhibitionsPage";
+import InteractionsPage from "./features/museum-admin/pages/InteractionsPage";
+import SettingsPage from "./features/museum-admin/pages/SettingsPage";
 import VisitorPage from "./features/visitor/VisitorPage";
 import NotFound from "./pages/NotFound";
 
@@ -36,9 +39,10 @@ const App = () => (
           <Route path="/museum/:museumId" element={<MuseumInfoPage />} />
           <Route path="/museum/:museumId/artifacts" element={<ArtifactsPage />} />
           <Route path="/museum/:museumId/areas" element={<AreasPage />} />
+          <Route path="/museum/:museumId/exhibitions" element={<ExhibitionsPage />} />
           <Route path="/museum/:museumId/statistics" element={<StatisticsPage />} />
-          <Route path="/museum/:museumId/interactions" element={<MuseumInfoPage />} />
-          <Route path="/museum/:museumId/settings" element={<MuseumInfoPage />} />
+          <Route path="/museum/:museumId/interactions" element={<InteractionsPage />} />
+          <Route path="/museum/:museumId/settings" element={<SettingsPage />} />
           
           {/* Visitor Routes */}
           <Route path="/visitor" element={<VisitorPage />} />

@@ -2,7 +2,7 @@ import { ReactNode } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
-import { Info, Package, Map, BarChart3, MessageSquare, Settings, LogOut } from 'lucide-react';
+import { Info, Package, Map, BarChart3, MessageSquare, Settings, LogOut, Calendar } from 'lucide-react';
 import { toast } from 'sonner';
 import MoonIcon from '@/components/MoonIcon';
 
@@ -19,6 +19,7 @@ const MuseumLayout = ({ children, museumId }: MuseumLayoutProps) => {
     { value: 'info', label: 'Info', icon: Info, path: `/museum/${museumId}` },
     { value: 'artifacts', label: 'Artifacts', icon: Package, path: `/museum/${museumId}/artifacts` },
     { value: 'areas', label: 'Areas', icon: Map, path: `/museum/${museumId}/areas` },
+    { value: 'exhibitions', label: 'Exhibitions', icon: Calendar, path: `/museum/${museumId}/exhibitions` },
     { value: 'statistics', label: 'Statistics', icon: BarChart3, path: `/museum/${museumId}/statistics` },
     { value: 'interactions', label: 'Interactions', icon: MessageSquare, path: `/museum/${museumId}/interactions` },
     { value: 'settings', label: 'Settings', icon: Settings, path: `/museum/${museumId}/settings` },
@@ -40,7 +41,7 @@ const MuseumLayout = ({ children, museumId }: MuseumLayoutProps) => {
             <div className="flex items-center gap-3">
               <MoonIcon className="w-7 h-7 text-primary" />
               <div>
-                <h1 className="text-xl font-bold">Lunaseum</h1>
+                <h1 className="text-xl font-bold text-gradient-gold">Lunaseum</h1>
                 <p className="text-xs text-muted-foreground">Museum Dashboard</p>
               </div>
             </div>

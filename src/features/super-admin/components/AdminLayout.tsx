@@ -36,7 +36,7 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
           <div className="flex items-center gap-3">
             <MoonIcon className="w-8 h-8 text-primary" />
             <div>
-              <h1 className="text-xl font-bold text-sidebar-foreground">Lunaseum</h1>
+              <h1 className="text-xl font-bold text-gradient-gold">Lunaseum</h1>
               <p className="text-xs text-muted-foreground">Super Admin</p>
             </div>
           </div>

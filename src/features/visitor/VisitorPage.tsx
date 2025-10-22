@@ -51,7 +51,7 @@ const VisitorPage = () => {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MoonIcon className="w-6 h-6 text-primary" />
-              <h1 className="text-lg font-bold">Lunaseum</h1>
+              <h1 className="text-lg font-bold text-gradient-gold">Lunaseum</h1>
             </div>
             <div className="flex items-center gap-2">
               <Button 

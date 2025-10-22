@@ -6,6 +6,7 @@ export interface Museum {
   status: 'active' | 'inactive';
   areas: Area[];
   artifactCount: number;
+  exhibitionCount: number;
   description?: string;
   createdAt: string;
 }
@@ -58,6 +59,29 @@ export interface ChatMessage {
   timestamp: string;
 }
 
+export interface Exhibition {
+  id: string;
+  museumId: string;
+  name: string;
+  description: string;
+  startDate: string;
+  endDate: string;
+  status: 'active' | 'upcoming' | 'completed';
+  artifactIds: string[];
+  createdAt: string;
+}
+
+export interface VisitorInteraction {
+  id: string;
+  visitorId: string;
+  artifactId: string;
+  artifactName: string;
+  interactionType: 'qr_scan' | 'view' | 'feedback';
+  feedback?: string;
+  rating?: number;
+  timestamp: string;
+}
+
 export interface Statistics {
   totalMuseums: number;
   totalArtifacts: number;
@@ -67,5 +91,9 @@ export interface Statistics {
     artifactId: string;
     name: string;
     views: number;
+  }[];
+  visitorAnalytics: {
+    date: string;
+    visitors: number;
   }[];
 }
